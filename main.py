@@ -61,7 +61,7 @@ def ev(b):
    else:v+=3-abs(F[i]*2-7)//2
    s+=v if p<3 else -v
  return s
-T={};H={};N=[0];B=[6000]
+T={};H={};N=[0];B=[6000];P=[0]
 class X(Exception):pass
 def sr(b,s,d,a,be,q,pl):
  N[0]+=1
@@ -103,8 +103,9 @@ def ch(pos):
  ms=gen(b,s)
  if len(ms)==1:return nm(ms[0])
  n=sum(1 for p in b if p)
- B[0]=8000 if n>18 else 12000 if n>12 else 20000 if n>6 else 40000
- if q>=30:B[0]=5000
+ B[0]=6000 if n>18 else 9000 if n>12 else 14000 if n>6 else 25000
+ if q>=30:B[0]=4000
+ elif P[0]>120:B[0]//=2
  N[0]=0;best=ms[0]
  for d in range(1,13):
   try:
@@ -125,6 +126,7 @@ while 1:
  g=call('/game',{})
  if g.get('status')=='done':break
  while g.get('status')=='your_move':
+  P[0]=g.get('plies',0)
   try:m=ch(g['position'])
   except Exception:m=g['legal_moves'][0]
   h=call('/move',{'game':g['game'],'move':m})
