@@ -32,10 +32,11 @@ def hc(b,s):
     if q and(q-1)//2!=s and not b[l]:return 1
  return 0
 def gen(b,s):
- c=[]
- for i,p in enumerate(b):
-  if p and(p-1)//2==s:cap(b,s,i,[i],c)
- if c:return c
+ if hc(b,s):
+  c=[]
+  for i,p in enumerate(b):
+   if p and(p-1)//2==s:cap(b,s,i,[i],c)
+  return c
  m=[]
  for i,p in enumerate(b):
   if p and(p-1)//2==s:
@@ -51,15 +52,17 @@ def ap(b,m):
    r=(R[a]+R[z])//2;f=(F[a]+F[z])//2;c[r*4+(f-(r&1))//2]=0
  if p%2 and(m[-1]//4==7 if p==1 else m[-1]//4==0):c[m[-1]]=p+1
  return c
+V=[[0]*32 for _ in range(5)]
+for i in range(32):
+ V[1][i]=100+R[i]*8+(6 if R[i]==0 else 0)+(4 if 2<=F[i]<=5 else 0)
+ V[2][i]=263-abs(F[i]*2-7)//2
+for i in range(32):
+ V[3][i]=-V[1][31-i]
+ V[4][i]=-V[2][31-i]
 def ev(b):
  s=0
  for i,p in enumerate(b):
-  if p:
-   v=100 if p%2 else 260
-   if p==1:v+=R[i]*8+(6 if R[i]==0 else 0)+(4 if 2<=F[i]<=5 else 0)
-   elif p==3:v+=(7-R[i])*8+(6 if R[i]==7 else 0)+(4 if 2<=F[i]<=5 else 0)
-   else:v+=3-abs(F[i]*2-7)//2
-   s+=v if p<3 else -v
+  if p:s+=V[p][i]
  return s
 T={};H={};N=[0];B=[6000];P=[0]
 class X(Exception):pass
@@ -84,7 +87,7 @@ def sr(b,s,d,a,be,q,pl):
   if cp(m):v+=500+100*len(m)
   elif m[-1]//4==7 and s==0 or m[-1]//4==0 and s==1:v+=40
   return -v
- ms.sort(key=sc)
+ if len(ms)>2:ms.sort(key=sc)
  a0=a;bv=-10**9;bb=ms[0]
  for m in ms:
   v=-sr(ap(b,m),1-s,d-1,-be,-a,q+(0 if cp(m) else 1),pl+1)
@@ -103,8 +106,8 @@ def ch(pos):
  ms=gen(b,s)
  if len(ms)==1:return nm(ms[0])
  n=sum(1 for p in b if p)
- B[0]=6000 if n>18 else 9000 if n>12 else 14000 if n>6 else 25000
- if q>=30:B[0]=4000
+ B[0]=7000 if n>18 else 11000 if n>12 else 17000 if n>6 else 30000
+ if q>=30:B[0]=5000
  elif P[0]>120:B[0]//=2
  N[0]=0;best=ms[0]
  for d in range(1,13):
