@@ -106,8 +106,8 @@ def ch(pos):
  ms=gen(b,s)
  if len(ms)==1:return nm(ms[0])
  n=sum(1 for p in b if p)
- B[0]=7000 if n>18 else 11000 if n>12 else 17000 if n>6 else 30000
- if q>=30:B[0]=5000
+ B[0]=6000 if n>18 else 9000 if n>12 else 14000 if n>6 else 25000
+ if q>=30:B[0]=4000
  elif P[0]>120:B[0]//=2
  N[0]=0;best=ms[0]
  for d in range(1,13):
